@@ -390,8 +390,56 @@
       border-right: 1px solid rgba(255,255,255,.05);
     }
   }
-</style>
-</head>
+
+  .big-stat {
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(3.2rem, 14vw, 4.6rem);
+    line-height: .9;
+    margin: 8px 0 12px;
+  }
+  .rank {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .rank-row {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .rank-row .rk {
+    font-family: "Archivo Black", sans-serif;
+    color: var(--lime);
+  }
+  .rank-row .nm { font-weight: 600; font-size: .95rem; }
+  .rank-row .sub { font-size: .72rem; color: var(--muted); }
+  .rank-row .score {
+    font-family: "Archivo Black", sans-serif;
+    font-size: .9rem;
+  }
+  .bingo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .bingo span {
+    padding: 12px 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.05);
+    border: 1px dashed rgba(255,255,255,.18);
+    font-size: .78rem;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .bingo span b { color: var(--fg); display: block; margin-bottom: 2px; font-size: .82rem; }
+</style></head>
 <body>
 <div id="app">
   <div class="stage" id="stage"></div>
@@ -406,165 +454,195 @@ const slides = [
   {
     id: "intro",
     html: `
-      <div class="year-pill">QOGITA · 2026</div>
+      <div class="year-pill">EXPLICIT DATA</div>
       <div class="splash-mark">Analytics<br/><span class="lime">Wrapped</span></div>
-      <p class="lede">This year you shipped financial truth, birthed a bot, argued with YAML, and somehow also learned CPR. <strong>No skip button.</strong> No chill.</p>
+      <p class="lede">Your year had <strong>bots, dentists, CPR, YAML, and a megathread with 749 replies</strong>. Spotify could never. Tap through. Feel seen. Feel slightly attacked.</p>
       <p class="tap-hint">Tap · swipe · ← →</p>
+    `
+  },
+  {
+    id: "warning",
+    html: `
+      <div class="kicker">Parental advisory</div>
+      <h1 class="display">Contains<br/><em>nulls</em>,<br/>opinions,<br/>and :fax:</h1>
+      <p class="lede">Also: crossed fingers on YAML moves, HubSpot as a Tamagotchi, and at least one person who lost a race to Cursor.</p>
+      <div class="chip-row">
+        <span class="chip">Jay</span>
+        <span class="chip">Justin</span>
+        <span class="chip">Jan</span>
+        <span class="chip">Povilas</span>
+        <span class="chip">jAI (season finale)</span>
+      </div>
     `
   },
   {
     id: "lineup",
     html: `
-      <div class="kicker">Your artists this year</div>
-      <h1 class="display">The boyband<br/>but make it<br/><span class="cyan">dbt</span></h1>
+      <div class="kicker">Your artists</div>
+      <h1 class="display">One direction<br/>but every<br/>song is a<br/><span class="cyan">PR</span></h1>
       <div class="persona-grid">
-        <div class="persona"><div class="who" style="color:var(--gold)">Jay</div><div class="role" style="color:var(--gold)">The Producer</div><div class="bit">Drops megathreads, :yolo:-approves, then goes to the dentist. Still owns the mix.</div></div>
-        <div class="persona"><div class="who" style="color:var(--lime)">Justin</div><div class="role" style="color:var(--lime)">The Workhorse</div><div class="bit">Evening PR roll-call is his album drop. Title still “Saving lives and data pipelines.”</div></div>
-        <div class="persona"><div class="who" style="color:var(--cyan)">Jan</div><div class="role" style="color:var(--cyan)">The Deep Cut</div><div class="bit">NetSuite diplomat. Speaks fluent :fax: and shipping multiple.</div></div>
-        <div class="persona"><div class="who" style="color:var(--coral)">Povilas</div><div class="role" style="color:var(--coral)">The A&amp;R</div><div class="bit">Pins Master Board, rejects MCP slop, still the friendly neighbourhood Analyst.</div></div>
+        <div class="persona"><div class="who" style="color:var(--gold)">Jay · The Producer</div><div class="role" style="color:var(--gold)">Lead / Monetisation</div><div class="bit">Writes megathreads for fun. Approves with :yolo:. Parents HubSpot from the dentist chair.</div></div>
+        <div class="persona"><div class="who" style="color:var(--lime)">Justin · Main Character</div><div class="role" style="color:var(--lime)">Supply / Logistics</div><div class="bit">Drops evening PR albums. Title is literally “Saving lives and data pipelines.” Not kidding.</div></div>
+        <div class="persona"><div class="who" style="color:var(--cyan)">Jan · Deep Cut</div><div class="role" style="color:var(--cyan)">Finance / NetSuite</div><div class="bit">Speaks :fax:. Ships Revolut journals. Once got beaten to a PR by Cursor. Iconic.</div></div>
+        <div class="persona"><div class="who" style="color:var(--coral)">Povilas · A&amp;R</div><div class="role" style="color:var(--coral)">Sales / BuyerOps</div><div class="bit">Pins Master Board. Rejects slop. Still says “merci dude” and “LGTM maneer.” Soft power.</div></div>
       </div>
     `
   },
   {
-    id: "numbers",
+    id: "minutes",
     html: `
-      <div class="kicker">Your listening stats</div>
-      <h1 class="display">Statistically<br/><em>unhinged</em></h1>
+      <div class="kicker">Minutes listened</div>
+      <div class="big-stat lime" style="color:var(--lime)">∞</div>
+      <p class="lede"><strong>Minutes in #backstage-team-analytics.</strong> Scientists refuse to measure further. At some point it becomes a lifestyle.</p>
       <div class="metric-grid">
-        <div class="metric"><div class="n" style="color:var(--coral)">749</div><div class="l">Replies in Jay’s jAI mega:thread. That’s not a thread. That’s a season.</div></div>
-        <div class="metric"><div class="n" style="color:var(--lime)">~5</div><div class="l">PRs a day, casually. Justin said it out loud. The warehouse nodded.</div></div>
-        <div class="metric"><div class="n" style="color:var(--cyan)">7</div><div class="l">Justin PRs in one day (26 Nov). Jan asked how many. Correct reaction.</div></div>
-        <div class="metric"><div class="n" style="color:var(--gold)">50</div><div class="l">Sales minimum before Jan trusts your shipping multiple. Gatekept, respectfully.</div></div>
+        <div class="metric"><div class="n" style="color:var(--coral)">749</div><div class="l">Replies in Jay’s jAI mega:thread. Netflix would greenlight this.</div></div>
+        <div class="metric"><div class="n" style="color:var(--cyan)">~5</div><div class="l">PRs/day baseline. Justin said it. The DAG nodded solemnly.</div></div>
+        <div class="metric"><div class="n" style="color:var(--gold)">7</div><div class="l">Justin PRs in one day. Jan opened an investigation.</div></div>
+        <div class="metric"><div class="n" style="color:var(--violet)">50</div><div class="l">Sales before Jan lets your shipping multiple sit with the cool kids.</div></div>
       </div>
     `
   },
   {
-    id: "sound",
+    id: "topsong",
     html: `
-      <div class="kicker">Your sound</div>
-      <h1 class="display">If the team<br/>was a<br/><span class="violet">playlist</span></h1>
-      <ul class="list">
-        <li><span class="num">JY</span><span><b>Jay — “Semantic Layer (Extended Mix)”</b> · 14 minutes of YAML moving into matching files while LightDash holds its breath</span></li>
-        <li><span class="num">JS</span><span><b>Justin — “Second Leg (Label Cost Remix)”</b> · estimate out, Retool in, margins finally stop lying</span></li>
-        <li><span class="num">JH</span><span><b>Jan — “Revolut to NetSuite (Live)”</b> · journals posting, alarms behaving, Japan invoices no longer ghosting</span></li>
-        <li><span class="num">PM</span><span><b>Povilas — “Master Board (CAC &amp; Payback Edit)”</b> · charts for Pavel + Julius, Granola calls landing in Snowflake</span></li>
-      </ul>
+      <div class="kicker">Your #1 song</div>
+      <h1 class="display">“Can someone<br/>sense check<br/>before I<br/><em>merge</em>”</h1>
+      <p class="lede">Written by <strong>Jay</strong>. Covered by everyone. Remixed as “actually I’ll hold off.” Charted for 11 months. Still stuck in your head.</p>
+      <div class="quote">B-sides include “not urgent can be addressed tomorrow” and “I’m willing to trust it :crossed_fingers:” about a YAML relocation supervised by :grokbot-working:.<cite>— The Semantic Layer Extended Universe</cite></div>
     `
   },
   {
-    id: "era",
+    id: "ranking",
     html: `
-      <div class="kicker">Top eras</div>
-      <h1 class="display">Plot twists<br/><span class="violet">only</span></h1>
-      <div class="timeline">
-        <div class="tl-item"><div class="when">Mar</div><div class="what"><b>Jay invents jAI.</b> “meet jAI :smile:” — then opens a mega:thread that eats Q1 for breakfast.</div></div>
-        <div class="tl-item"><div class="when">Aug</div><div class="what"><b>Financial SSOT goes live.</b> Jay announces. Whole squad shouted out. Old tables: deleted with love. Julius: “Huge news.”</div></div>
-        <div class="tl-item"><div class="when">Oct</div><div class="what"><b>Fresher pipelines.</b> Company announcements make Analytics the main character. Jay still in the credits.</div></div>
-        <div class="tl-item"><div class="when">Dec</div><div class="what"><b>Endgame season.</b> Justin × label costs. Jan × Revolut. Povilas × Master Board. Jay × YAML spring clean. Ensemble finale.</div></div>
+      <div class="kicker">Top listeners</div>
+      <h1 class="display">Wrapped<br/><span class="gold">leaderboard</span></h1>
+      <div class="rank">
+        <div class="rank-row"><div class="rk">01</div><div><div class="nm">Justin</div><div class="sub">Most streams of “PR merged today by…”</div></div><div class="score" style="color:var(--lime)">GOAT</div></div>
+        <div class="rank-row"><div class="rk">02</div><div><div class="nm">Jan</div><div class="sub">Most consecutive NetSuite plot twists</div></div><div class="score" style="color:var(--cyan)">FAX</div></div>
+        <div class="rank-row"><div class="rk">03</div><div><div class="nm">Jay</div><div class="sub">Most lore created per Slack message</div></div><div class="score" style="color:var(--gold)">LORE</div></div>
+        <div class="rank-row"><div class="rk">04</div><div><div class="nm">Povilas</div><div class="sub">Highest ratio of kindness to roast</div></div><div class="score" style="color:var(--coral)">🔪</div></div>
       </div>
+      <p class="footer-note" style="margin-top:12px">Ranking is vibes-only. Appeals go to #backstage. Expect 749 replies.</p>
     `
   },
   {
     id: "jay",
     html: `
-      <div class="badge"><span class="dot" style="background:var(--gold)"></span> Artist spotlight · 1 of 4</div>
+      <div class="badge"><span class="dot" style="background:var(--gold)"></span> Spotlight 1/4 · Jay</div>
       <h1 class="display">Jay<br/><span class="gold">Desai</span></h1>
-      <p class="lede">Lead Analyst / accidental bot dad. Can reorganise an entire semantic layer <strong>and</strong> cancel standup for a dentist appointment in the same week. Range.</p>
+      <p class="lede">Invented a coworker named <strong>jAI</strong>, got Pepijn asking for bot shoutouts, then mostly replaced it. Also: dentist at 9am UK, standup maybe at 10:15, HubSpot still his emotional support hamster.</p>
       <div class="chip-row">
-        <span class="chip">jAI lorekeeper</span>
-        <span class="chip">:yolo: stamp</span>
-        <span class="chip">sad-hamster OOO</span>
-        <span class="chip">sense-check before merge</span>
+        <span class="chip">mega:thread auteur</span>
+        <span class="chip">:yolo: notary</span>
+        <span class="chip">MCP declutterer</span>
+        <span class="chip">async when BHV</span>
       </div>
-      <div class="quote">“Don’t let our Hubspot pipeline break :sad-hamster:” <em>while out</em> — remote parenting the warehouse like it’s a Tamagotchi.<cite>— Jay, November</cite></div>
+      <div class="quote">“Don’t let our Hubspot pipeline break :sad-hamster: … just tell the bot what to do” — parenting from OOO is a leadership style now.<cite>— Nov 2026</cite></div>
     `
   },
   {
     id: "justin",
     html: `
-      <div class="badge"><span class="dot" style="background:var(--lime)"></span> Artist spotlight · 2 of 4</div>
+      <div class="badge"><span class="dot" style="background:var(--lime)"></span> Spotlight 2/4 · Justin</div>
       <h1 class="display">Justin<br/><span class="lime">Soi</span></h1>
-      <p class="lede">Supply + logistics automaton with a Slack status that goes hard. Invented the sunset PR newsletter. Built weekly dbt bug patrol because merging 5 PRs a day felt… fine?</p>
+      <p class="lede">Treats merge history like a discography. Built a Monday bug bot because five PRs a day felt under-supervised. Also late to standup with Jan. Also mid-huddle: <strong>“shouldve set up a grok bot.”</strong></p>
       <div class="chip-row">
-        <span class="chip">5-PR baseline</span>
-        <span class="chip">Lightdash zap is out</span>
-        <span class="chip">BHV co-star</span>
-        <span class="chip">shouldve set up a grok bot</span>
+        <span class="chip">evening album drops</span>
+        <span class="chip">Lightdash zap meteorologist</span>
+        <span class="chip">BHV co-lead</span>
+        <span class="chip">“how did u find dat”</span>
       </div>
-      <div class="quote">“me and Povilas learned how to save lives” — the only standup update that made NetSuite feel irrelevant for 0.4 seconds.<cite>— Justin, post-BHV</cite></div>
+      <div class="quote">“me and Povilas learned how to save lives” — the only status that made estimated second-leg costs feel spiritually small.<cite>— BHV arc</cite></div>
     `
   },
   {
     id: "jan",
     html: `
-      <div class="badge"><span class="dot" style="background:var(--cyan)"></span> Artist spotlight · 3 of 4</div>
+      <div class="badge"><span class="dot" style="background:var(--cyan)"></span> Spotlight 3/4 · Jan</div>
       <h1 class="display">Jan<br/><span class="cyan">van Heusde</span></h1>
-      <p class="lede">Finance’s favourite problem. Makes Revolut post journals, teaches Japan it’s non-EU, and once asked Cursor for a PR — Cursor said <strong>already done, king</strong>.</p>
+      <p class="lede">Finance’s final boss. Fixed Wise so a recipient named <strong>“.”</strong> stops matching a random customer (yes, really). Agenda: Monetization, shipping granularity, “Revolute,” vendor bills. Also: <strong>WiFi tweaking.</strong></p>
       <div class="chip-row">
-        <span class="chip">:fax: personality</span>
-        <span class="chip">inchallah merge</span>
-        <span class="chip">WiFi tweaking</span>
+        <span class="chip">:fax: as a personality</span>
+        <span class="chip">inchallah</span>
+        <span class="chip">Japan ≠ EU arc</span>
         <span class="chip">old-man-yells-at-github</span>
       </div>
-      <div class="quote">“How many PR’s did you merge today?” — asked Justin, mid-flex. Journalism. Courage. A little jealousy. We respect it.<cite>— Jan, 2 Dec</cite></div>
+      <div class="quote">“asked cursor to raise a PR and he said one was already up” / “Beat me to it” — lost to the machine, still posted the evening wrap like a gentleman.<cite>— 14 Dec</cite></div>
     `
   },
   {
     id: "povilas",
     html: `
-      <div class="badge"><span class="dot" style="background:var(--coral)"></span> Artist spotlight · 4 of 4</div>
+      <div class="badge"><span class="dot" style="background:var(--coral)"></span> Spotlight 4/4 · Povilas</div>
       <h1 class="display">Povilas<br/><span style="color:var(--coral)">Mikeliūnas</span></h1>
-      <p class="lede">Sales + BuyerOps soft power. Ships CAC charts, lands Granola in Snowflake, and reviews PRs with the energy of a Michelin inspector who still says <strong>merci dude</strong>.</p>
+      <p class="lede">Friendly neighbourhood Analyst with a black belt in definitions. Asks Agata three precise questions before touching a metric. Ships Granola → Snowflake. Soft launches charts. Then, when needed: <strong>slop emoji.</strong></p>
       <div class="chip-row">
-        <span class="chip">:pita: diplomat</span>
-        <span class="chip">AITA energy</span>
-        <span class="chip">LGTM maneer</span>
-        <span class="chip">slop sheriff</span>
+        <span class="chip">:pita:</span>
+        <span class="chip">AITA</span>
+        <span class="chip">“This is actually really cool !!”</span>
+        <span class="chip">Happy to finally do squad work hahah</span>
       </div>
-      <div class="quote">“:hi-i-dont-want-to-be-mean-but-this-is-slop:” — said what the entire semantic layer was thinking.<cite>— Povilas, culture win</cite></div>
+      <div class="quote">“:hi-i-dont-want-to-be-mean-but-this-is-slop:” — said gently. Landed like a dbt test failure in prod.<cite>— culture-defining review</cite></div>
+    `
+  },
+  {
+    id: "bingo",
+    html: `
+      <div class="kicker">Standup bingo</div>
+      <h1 class="display">Mark your<br/><em>card</em></h1>
+      <div class="bingo">
+        <span><b>Jay</b>dentist / async / sense check</span>
+        <span><b>Justin</b>N PRs merged today by…</span>
+        <span><b>Jan</b>:fax: or inchallah appears</span>
+        <span><b>Povilas</b>asks the clarifying question</span>
+        <span><b>Anyone</b>“Lightdash zap is out”</span>
+        <span><b>Anyone</b>bot did a thing (or didn’t)</span>
+        <span><b>Bonus</b>someone is “a few mins late”</span>
+        <span><b>Blackout</b>shipping multiples discourse</span>
+      </div>
     `
   },
   {
     id: "awards",
     html: `
-      <div class="kicker">Year-end awards</div>
-      <h1 class="display">And the<br/><span class="gold">Oscar</span> goes to…</h1>
-      <div class="award"><div class="title">Most likely to invent a coworker</div><div class="winner" style="color:var(--gold)">Jay</div><div class="why">Created jAI, got Pepijn asking for a bot shoutout, then replaced it. Character development.</div></div>
-      <div class="award" style="margin-top:8px"><div class="title">Most likely to merge before lunch AND dinner</div><div class="winner" style="color:var(--lime)">Justin</div><div class="why">7-PR day. Evening roll-call. Weekly bug bot. The man schedules his own lore.</div></div>
+      <div class="kicker">Award show · pt 1</div>
+      <h1 class="display">Please hold<br/>your<br/><span class="gold">applause</span></h1>
+      <div class="award"><div class="title">Best original character</div><div class="winner" style="color:var(--gold)">Jay → jAI</div><div class="why">Created life. Got 749 replies. Then said jAI was “gone mostly :cry:”. Shakespearean.</div></div>
+      <div class="award" style="margin-top:8px"><div class="title">Most consistent album drop schedule</div><div class="winner" style="color:var(--lime)">Justin</div><div class="why">Evening PR wrap is appointment television. 7-track deluxe edition on 26 Nov.</div></div>
     `
   },
   {
     id: "awards2",
     html: `
-      <div class="kicker">Year-end awards · continued</div>
-      <h1 class="display">More<br/><em>hardware</em></h1>
-      <div class="award"><div class="title">Best supporting fax machine</div><div class="winner" style="color:var(--cyan)">Jan</div><div class="why">Turned shipping multiples into a religion (min 50 sales). Cursor race: lost gracefully. Still posting.</div></div>
-      <div class="award" style="margin-top:8px"><div class="title">Best roast disguised as a review</div><div class="winner" style="color:var(--coral)">Povilas</div><div class="why">Slop emoji, AITA one-liners, Master Board glow-up. Soft voice, sharp knife.</div></div>
+      <div class="kicker">Award show · pt 2</div>
+      <h1 class="display">Still not<br/><em>done</em></h1>
+      <div class="award"><div class="title">Best use of a single emoji as a worldview</div><div class="winner" style="color:var(--cyan)">Jan · :fax:</div><div class="why">Painfully accurate. Also “inchallah,” also “WiFi tweaking.” Range.</div></div>
+      <div class="award" style="margin-top:8px"><div class="title">Best assassin review energy</div><div class="winner" style="color:var(--coral)">Povilas</div><div class="why">Will thank you, pin your dashboard, then classify your output as slop. Balanced breakfast.</div></div>
     `
   },
   {
     id: "collab",
     html: `
       <div class="kicker">Featured collabs</div>
-      <h1 class="display">Duets that<br/><span class="cyan">slapped</span></h1>
+      <h1 class="display">Tracks that<br/><span class="cyan">went platinum</span></h1>
       <ul class="list">
-        <li><span class="num">01</span><span><b>Justin × Povilas — BHV Certified</b> · skipped standup, returned able to save actual humans. Analytics still on fire. Literally the bit.</span></li>
-        <li><span class="num">02</span><span><b>Jay × Everyone — Financial SSOT</b> · Aug announcement tagged all four. Julius clapped. Old tables got cancelled.</span></li>
-        <li><span class="num">03</span><span><b>Jan × Justin — Shipping Cold War</b> · estimates, legs, labels, “did Marianna give you US→US costs?” Peak warehouse soap.</span></li>
-        <li><span class="num">04</span><span><b>Povilas × Jay — Sense Check Nation</b> · “can someone sense check before I merge” / “already raised.” Professional adulting, spicy edition.</span></li>
+        <li><span class="num">01</span><span><b>Justin × Povilas — Learn CPR (BHV Remix)</b> · Standup cancelled. Lives saved. Pipelines somehow also fine.</span></li>
+        <li><span class="num">02</span><span><b>Jay feat. Entire Squad — Financial SSOT</b> · Company announcements. Julius: “Huge news.” Old tables: cancelled like a bad season.</span></li>
+        <li><span class="num">03</span><span><b>Jan × Justin — Second Leg Diss Track</b> · Estimates vs labels vs “did Marianna give you US→US?” Soap opera, but for CP1.</span></li>
+        <li><span class="num">04</span><span><b>Povilas × Jay — Sense Check / Already Raised</b> · Adulting as a sport. Photo finish every time.</span></li>
       </ul>
     `
   },
   {
-    id: "quotes",
+    id: "guilty",
     html: `
-      <div class="kicker">Top lyrics · one each</div>
-      <h1 class="display">Quotable<br/><span class="gold">chaos</span></h1>
+      <div class="kicker">Guilty pleasures</div>
+      <h1 class="display">Private<br/><span class="violet">streams</span></h1>
       <ul class="list">
-        <li><span class="num">JY</span><span><b>“too many dashboards… from people using MCP”</b> — Jay invents the Consolidation Era mid-sentence</span></li>
-        <li><span class="num">JS</span><span><b>“Lightdash zap is out”</b> — Justin’s entire weather report</span></li>
-        <li><span class="num">JH</span><span><b>“asked cursor to raise a PR and he said one was already up”</b> — Jan loses to the machine, still based</span></li>
-        <li><span class="num">PM</span><span><b>“This is actually really cool !!”</b> — Povilas, rare unfiltered delight (treasure it)</span></li>
+        <li><span class="num">JY</span><span><b>Jay</b> — trusting :grokbot-working: with YAML furniture moving + “crossed_fingers”</span></li>
+        <li><span class="num">JS</span><span><b>Justin</b> — declaring “Lightdash zap is out” like a weather emergency</span></li>
+        <li><span class="num">JH</span><span><b>Jan</b> — posting a YouTube link in backstage with zero context (we see you)</span></li>
+        <li><span class="num">PM</span><span><b>Povilas</b> — opening with “AITA” in a work channel and making it make sense</span></li>
       </ul>
     `
   },
@@ -572,40 +650,40 @@ const slides = [
     id: "genres",
     html: `
       <div class="kicker">Top genres</div>
-      <h1 class="display">On<br/><em>repeat</em></h1>
+      <h1 class="display">On loop<br/><em>anyway</em></h1>
       <div class="bar-list" id="genres">
-        <div class="bar-row"><div class="label"><span>Shipping estimates &amp; second legs</span><span>Justin + Jan</span></div><div class="track"><div class="fill" data-w="97" style="background:var(--lime)"></div></div></div>
-        <div class="bar-row"><div class="label"><span>NetSuite / Wise / Stripe / Revolut</span><span>Jan main, cameos</span></div><div class="track"><div class="fill" data-w="90" style="background:var(--cyan)"></div></div></div>
-        <div class="bar-row"><div class="label"><span>Semantic layer / YAML / agents</span><span>Jay world tour</span></div><div class="track"><div class="fill" data-w="84" style="background:var(--gold)"></div></div></div>
-        <div class="bar-row"><div class="label"><span>Master Board / HubSpot / Growth</span><span>Povilas FM</span></div><div class="track"><div class="fill" data-w="78" style="background:var(--coral)"></div></div></div>
-        <div class="bar-row"><div class="label"><span>jAI / Grok / “shouldve set up a bot”</span><span>Ensemble</span></div><div class="track"><div class="fill" data-w="72" style="background:var(--violet)"></div></div></div>
+        <div class="bar-row"><div class="label"><span>Shipping estimates discourse</span><span>Justin+Jan radio</span></div><div class="track"><div class="fill" data-w="98" style="background:var(--lime)"></div></div></div>
+        <div class="bar-row"><div class="label"><span>NetSuite / Wise / “.” recipients</span><span>Jan FM</span></div><div class="track"><div class="fill" data-w="91" style="background:var(--cyan)"></div></div></div>
+        <div class="bar-row"><div class="label"><span>YAML / agents / consolidation</span><span>Jay world tour</span></div><div class="track"><div class="fill" data-w="86" style="background:var(--gold)"></div></div></div>
+        <div class="bar-row"><div class="label"><span>Master Board / definitions</span><span>Povilas public radio</span></div><div class="track"><div class="fill" data-w="80" style="background:var(--coral)"></div></div></div>
+        <div class="bar-row"><div class="label"><span>Bot lore / Grok regret</span><span>ensemble</span></div><div class="track"><div class="fill" data-w="74" style="background:var(--violet)"></div></div></div>
       </div>
     `,
     onShow: true
   },
   {
-    id: "minutes",
+    id: "lyrics",
     html: `
-      <div class="kicker">Minutes listened</div>
-      <h1 class="display">Where you<br/>actually<br/><span class="cyan">lived</span></h1>
-      <div class="metric-grid">
-        <div class="metric"><div class="n" style="color:var(--lime);font-size:1.05rem">#backstage</div><div class="l">Kitchen table. PR roll-calls, BHV lore, YAML debates, dentist logistics.</div></div>
-        <div class="metric"><div class="n" style="color:var(--coral);font-size:1.05rem">#team-analytics</div><div class="l">Front stage. jAI triage, “it worked!”, request form Olympics.</div></div>
-        <div class="metric"><div class="n" style="color:var(--gold);font-size:1.05rem">#announcements</div><div class="l">Stadium tour. Financial SSOT + fresher data = company listens.</div></div>
-        <div class="metric"><div class="n" style="color:var(--cyan);font-size:1.05rem">alarms-*</div><div class="l">The album you stream accidentally at 3am. Still charting.</div></div>
-      </div>
+      <div class="kicker">Top lyrics · equal airtime</div>
+      <h1 class="display">Say it<br/><span class="gold">louder</span></h1>
+      <ul class="list">
+        <li><span class="num">JY</span><span><b>“too many dashboards… from people using MCP”</b> — Jay invents KonMari for BI</span></li>
+        <li><span class="num">JS</span><span><b>“shouldve set up a grok bot”</b> — Justin invents regret as a product requirement</span></li>
+        <li><span class="num">JH</span><span><b>“Painfully :fax:”</b> — Jan reviews a Carnegie Mellon blog like it’s his autobiography</span></li>
+        <li><span class="num">PM</span><span><b>“Lmk if this works for you !!”</b> — Povilas ships Granola tables with double enthusiasm</span></li>
+      </ul>
     `
   },
   {
-    id: "prediction",
+    id: "2027",
     html: `
-      <div class="kicker">2027 horoscope</div>
-      <h1 class="display">Your next<br/><em>era</em></h1>
+      <div class="kicker">2027 predictions</div>
+      <h1 class="display">Coming<br/><em>soon</em></h1>
       <ul class="list">
-        <li><span class="num">JY</span><span><b>Jay</b> consolidates 400 MCP dashboards into 3. Accidentally invents jAI 3. Misses one standup for dental lore.</span></li>
-        <li><span class="num">JS</span><span><b>Justin</b> finally sets up the Grok bot he regretted not having mid-huddle. PR roll-call becomes a podcast.</span></li>
-        <li><span class="num">JH</span><span><b>Jan</b> gets Cursor to open the PR first. Shipping multiples require 51 sales now. Petty. Correct.</span></li>
-        <li><span class="num">PM</span><span><b>Povilas</b> pins Master Board company-wide. Slop emoji becomes an official review status in GitHub.</span></li>
+        <li><span class="num">JY</span><span><b>Jay</b> consolidates dashboards into one (1) dashboard. Accidentally invents jAI: Resurrection.</span></li>
+        <li><span class="num">JS</span><span><b>Justin</b> sets up the Grok bot. The huddle still invents a new regret.</span></li>
+        <li><span class="num">JH</span><span><b>Jan</b> beats Cursor to a PR. Raises the multiple gate to 51 sales out of spite.</span></li>
+        <li><span class="num">PM</span><span><b>Povilas</b> makes “slop” an official GitHub review status. Master Board becomes wallpaper.</span></li>
       </ul>
     `
   },
@@ -613,17 +691,17 @@ const slides = [
     id: "outro",
     confetti: true,
     html: `
-      <div class="year-pill">ENCORE</div>
-      <h1 class="display">You were<br/><em>top 0.1%</em><br/>of teams that<br/>treat nulls<br/>personally.</h1>
-      <p class="lede"><strong>Jay · Justin · Jan · Povilas</strong> — four domains, one Slack soup, zero chill. Thanks for the PRs, the sense-checks, the megathreads, and the occasional :pita:.</p>
+      <div class="year-pill">ENCORE · NO SKIP</div>
+      <h1 class="display">You were<br/><em>top 0.1%</em><br/>of teams that<br/>argue with<br/>nulls and win.</h1>
+      <p class="lede"><strong>Jay · Justin · Jan · Povilas</strong> — four domains, one Slack soup, zero chill. Thanks for the PRs, the sense-checks, the megathreads, the BHV arc, and the occasional :pita:.</p>
       <div class="chip-row">
-        <span class="chip">Producer Jay</span>
-        <span class="chip">Workhorse Justin</span>
-        <span class="chip">Deep Cut Jan</span>
-        <span class="chip">A&amp;R Povilas</span>
-        <span class="chip">jAI (season 1)</span>
+        <span class="chip">Producer</span>
+        <span class="chip">Main Character</span>
+        <span class="chip">Deep Cut</span>
+        <span class="chip">A&amp;R</span>
+        <span class="chip">jAI (S1)</span>
       </div>
-      <p class="footer-note">Roasted from #backstage-team-analytics, #team-analytics, #announcements. Vibes-accurate. Not warehouse-audited. Share loudly.</p>
+      <p class="footer-note">Roasted from real Slack. Vibes-accurate. Not warehouse-audited. If you’re mad, open a mega:thread.</p>
     `
   }
 ];
@@ -657,12 +735,12 @@ function spawnConfetti(parent) {
   const layer = document.createElement('div');
   layer.className = 'confetti';
   const colors = ['#d6ff3f','#ff5c3a','#3de7ff','#9b7bff','#ffc857','#fff'];
-  for (let n = 0; n < 40; n++) {
+  for (let n = 0; n < 48; n++) {
     const p = document.createElement('i');
     p.style.left = Math.random() * 100 + '%';
     p.style.background = colors[n % colors.length];
-    p.style.animationDuration = (1.6 + Math.random() * 1.8) + 's';
-    p.style.animationDelay = (Math.random() * 0.4) + 's';
+    p.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+    p.style.animationDelay = (Math.random() * 0.5) + 's';
     p.style.transform = 'rotate(' + (Math.random()*90) + 'deg)';
     layer.appendChild(p);
   }
